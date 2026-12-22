@@ -1,18 +1,42 @@
-# Design-of-FIR-Filters-using-hanning-window
+Design-of-FIR-Filters-using-hamming-window
+DESIGN OF LOW PASS FIR DIGITAL FILTER
+AIM:
+To generate design of high pass FIR digital filter using SCILAB
 
-#DESIGN OF FIR DIGITAL FILTER 
+APPARATUS REQUIRED:
+PC Installed with SCILAB
 
-# AIM: 
-          
-  To generate design of low pass FIR digital filter using SCILAB 
+PROGRAM
+clear;
+close;
 
-# APPARATUS REQUIRED: 
+N = 51;                      
+fc = 0.4;                    
+n = 0:N-1;
+alpha = (N-1)/2;
 
-  PC Installed with SCILAB 
+// Ideal High Pass Filter Impulse Response
+hd = -sin(2*%pi*fc*(n - alpha)) ./ (n - alpha);
+hd(alpha+1) = 1 - 2*fc;      
 
-# PROGRAM 
+w = 0.54 - 0.46*cos(2*%pi*n/(N-1));
+h = hd .* w;
+// Plot Impulse Response
+subplot(2,1,1);
+plot(n, h, 'r');
+xlabel('n');
+ylabel('h(n)');
+title('Impulse Response of FIR High Pass Filter using Hamming Window');
+grid on;
 
-
-# OUTPUT
-
-# RESULT
+[H, f] = frmag(h, 512);     
+subplot(2,1,2);
+plot(f, abs(H));
+xlabel('Normalized Frequency');
+ylabel('|H(f)|');
+title('Magnitude Response of FIR High Pass Filter');
+grid on;
+OUTPUT
+image
+RESULT
+Thus, the High Pass FIR Digital Filter was successfully designed and implemented using the Hamming Window method in SCILAB. The impulse and magnitude responses were obtained and verified.
